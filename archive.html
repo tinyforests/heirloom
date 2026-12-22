@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,follow" />
+  <title>Historical Heirloom archive — Gardener &amp; Son</title>
+  <meta name="description" content="A small catalogue of vintage garden objects, documented and released by Gardener &amp; Son. Cast concrete, cement, stone, iron, timber — each kept once, released with full provenance and a lifetime trade-back." />
+  <link rel="canonical" href="https://www.gardenerandson.com/heirloom" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Brand palette */
+      --green:#3d4535;          /* Ink */
+      --beige:#fff0dc;          /* Paper */
+      --accent:#a8c285;         /* Live */
+      --green-dark:#252c1e;     /* Deep — Understory ground */
+      --green-mid:#465040;      /* Mid Ink — Understory secondary */
+      --amber:#c8913a;          /* Heritage amber accent */
+      --patina:#8c6a4a;         /* Patina */
+      --paper-warm:#f5e8cf;     /* Paper warm — alt surface in Canopy */
+      --paper-deep:#eddfc5;     /* Paper deep — third surface in Canopy */
+      --warmed-patina:#c9a07a;  /* Warmed Patina — for Understory */
+
+      /* CANOPY (default): Paper dominant surface, Ink type */
+      --bg:var(--beige);
+      --fg:var(--green);
+      --bg-alt:var(--paper-warm);
+      --bg-deep:var(--paper-deep);
+      --line:rgba(61,69,53,0.11);
+      --line-mid:rgba(61,69,53,0.20);
+      --line-strong:rgba(61,69,53,0.30);
+      --panel:rgba(61,69,53,0.05);
+      --panel-strong:rgba(61,69,53,0.09);
+
+      --font-display:'Abril Fatface',Georgia,serif;
+      --font-sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+      --font-serif:'IBM Plex Serif',Georgia,serif;
+      --max-w:1280px;--pad-x:clamp(1.5rem,5vw,5rem);--sec-py:clamp(5rem,10vh,8rem);
+    }
+    /* UNDERSTORY (toggle): Deep ground, Paper type */
+    body.understory {
+      --bg:var(--green);
+      --fg:var(--beige);
+      --bg-alt:var(--green-mid);
+      --bg-deep:var(--green-dark);
+      --line:rgba(255,240,220,0.11);
+      --line-mid:rgba(255,240,220,0.20);
+      --line-strong:rgba(255,240,220,0.30);
+      --panel:rgba(255,240,220,0.05);
+      --panel-strong:rgba(255,240,220,0.09);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-sans);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s,color .35s}
+    body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.028;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:128px 128px}
+    h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.06}
+    p{line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .label{font-size:.6875rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--patina)}
+    .accent-rule{display:block;width:2.5rem;height:2px;background:var(--accent);margin-bottom:1.75rem}
+    .container{max-width:var(--max-w);margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-x)}
+    .section{padding-top:var(--sec-py);padding-bottom:var(--sec-py)}
+    .section+.section{border-top:1px solid var(--line)}
+    .alt{background:var(--bg-alt)}
+    .deep{background:var(--bg-deep)}
+
+    /* THE MARK — the Heirloom maker's seal */
+    .seal {
+      width:100%;
+      height:auto;
+      display:block;
+    }
+    .seal .seal-ring { fill:none; stroke:currentColor; }
+    .seal .seal-rim-text { font-family:var(--font-serif); font-weight:600; letter-spacing:0.25em; fill:currentColor; }
+    .seal .seal-wordmark { font-family:var(--font-display); fill:currentColor; }
+    .seal .seal-tagline { font-family:var(--font-serif); font-style:italic; letter-spacing:0.15em; fill:var(--patina); }
+    .seal .seal-rule { stroke:var(--accent); stroke-linecap:round; }
+    .seal .seal-orn { fill:none; stroke:currentColor; stroke-linecap:round; }
+
+    /* BACK BUTTON */
+    #back-btn{display:none;position:fixed;top:1.25rem;left:var(--pad-x);z-index:500;font-size:.6875rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;background:var(--green-dark);border:1px solid rgba(255,240,220,.2);color:var(--beige);padding:.4rem .9rem;cursor:pointer;font-family:var(--font-sans);transition:background .2s,color .2s}
+    #back-btn.on{display:block}
+    #back-btn:hover{background:var(--beige);color:var(--green-dark);border-color:var(--green-dark)}
+
+    /* NAV */
+    #site-nav { position:fixed; top:0; left:0; right:0; z-index:200; opacity:0; pointer-events:none; background:transparent; border-bottom:1px solid transparent; backdrop-filter:blur(0px); -webkit-backdrop-filter:blur(0px); transition:opacity .5s cubic-bezier(.22,1,.36,1),background .4s ease,border-color .4s ease,backdrop-filter .4s ease; }
+    #site-nav.scrolled { opacity:1; pointer-events:auto; background:rgba(255,240,220,.95); border-bottom-color:var(--line); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    body.understory #site-nav.scrolled { background:rgba(37,44,30,.95); }
+    .nav-inner{max-width:var(--max-w);margin:0 auto;padding:.75rem var(--pad-x);display:flex;align-items:center;justify-content:space-between;gap:2rem;height:60px}
+    .nav-brand{display:flex;align-items:center;gap:.85rem;cursor:pointer}
+    .nav-seal{width:36px;height:36px;color:var(--fg);flex-shrink:0;display:block}
+    .nav-seal img{width:100%;height:100%;object-fit:contain;display:block}
+    .nav-brand-stack{display:flex;flex-direction:column;gap:1px}
+    .nav-brand-name{font-family:var(--font-display);font-size:.9375rem;line-height:1;text-transform:uppercase;letter-spacing:.04em}
+    .nav-brand-by{font-size:.5625rem;letter-spacing:.2em;text-transform:uppercase;color:var(--patina)}
+    .nav-links{display:flex;gap:2rem;list-style:none}
+    .nav-links a{font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.75;transition:opacity .2s}
+    .nav-links a:hover,.nav-links a.active{opacity:1}
+    .nav-right{display:flex;align-items:center;gap:1rem;flex-shrink:0}
+    .nav-home{font-size:.625rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.75;border:1px solid var(--line-mid);padding:.4rem .8rem;transition:all .2s}
+    .nav-home:hover{opacity:1;background:var(--panel)}
+    #theme-btn{font-size:.625rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1px solid var(--line-mid);color:var(--fg);padding:.4rem .8rem;cursor:pointer;font-family:var(--font-sans);transition:all .2s}
+    #theme-btn:hover{background:var(--fg);color:var(--bg)}
+    @media(max-width:760px){.nav-links{display:none}}
+
+    /* BUTTONS */
+    .btn{display:inline-flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:400;letter-spacing:.03em;padding:.75rem 1.5rem;border:1px solid var(--fg);color:var(--fg);cursor:pointer;transition:background .2s,color .2s;background:transparent;font-family:var(--font-sans)}
+    .btn:hover{background:var(--fg);color:var(--bg)}
+    .btn-sm{padding:.5rem 1.1rem;font-size:.75rem}
+    .btn-accent{background:var(--accent);border-color:var(--accent);color:var(--green-dark)}
+    .btn-accent:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
+    .btn-enq{font-family:var(--font-sans);font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;padding:.875rem 2rem;background:var(--fg);color:var(--bg);border:none;cursor:pointer;transition:opacity .2s}
+    .btn-enq:hover{opacity:.72}
+
+    /* HERO — now leads with the line and the seal */
+    .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:6rem var(--pad-x) 5rem;position:relative;overflow:hidden;background:linear-gradient(148deg,var(--green-mid) 0%,var(--green) 40%,var(--green-dark) 100%)}
+    .hero-content{position:relative;z-index:10;max-width:var(--max-w);margin:0 auto;width:100%}
+    .hero-content > div{max-width:780px}
+    .hero-icon{
+      height:clamp(80px, 11vw, 140px);
+      width:auto;
+      display:block;
+      margin-bottom:2rem;
+      opacity:0;
+      animation:fadeUp 1.2s cubic-bezier(.22,1,.36,1) forwards .1s;
+    }
+
+    .hero-wordmark{
+      display:block;
+      font-family:var(--font-display);
+      font-size:clamp(1.5rem,2.2vw,2rem);
+      color:var(--beige);
+      line-height:1;
+      letter-spacing:-.01em;
+      margin-bottom:1.75rem;
+      opacity:0;
+      animation:fadeUp 1.2s cubic-bezier(.22,1,.36,1) forwards .1s;
+    }
+
+    .hero-imprint{font-size:.625rem;letter-spacing:.28em;text-transform:uppercase;color:var(--warmed-patina);margin-bottom:1.5rem;display:block}
+
+    /* The line — now the hero statement, full stop included */
+    .hero-line {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      color: var(--beige);
+      line-height: 1.0;
+      letter-spacing: -0.015em;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1.2s cubic-bezier(.22,1,.36,1) forwards .25s;
+    }
+
+    .hero-deck{font-size:clamp(.9375rem,1.4vw,1.0625rem);font-weight:300;font-style:italic;font-family:var(--font-serif);color:var(--warmed-patina);opacity:0;max-width:58ch;line-height:1.75;animation:fadeUp 1.2s cubic-bezier(.22,1,.36,1) forwards .5s;margin-bottom:2.5rem}
+    .hero-ctas{opacity:0;animation:fadeUp 1s cubic-bezier(.22,1,.36,1) forwards .75s;display:flex;flex-wrap:wrap;gap:1rem}
+    .hero-ctas .btn{border-color:rgba(255,240,220,.55);color:var(--beige)}
+    .hero-ctas .btn:hover{background:var(--beige);color:var(--green-dark)}
+
+    /* Hero seal — large, on the right */
+    .hero-seal-wrap{
+      width:min(380px, 40vw);
+      aspect-ratio:1;
+      color:var(--beige);
+      opacity:0;
+      animation:fadeIn 1.6s cubic-bezier(.22,1,.36,1) forwards .8s;
+    }
+    @media(max-width:900px){.hero-seal-wrap{width:min(280px,55vw);justify-self:start}}
+
+    .hero-scroll{position:absolute;bottom:2.5rem;right:var(--pad-x);display:flex;flex-direction:column;align-items:center;gap:.75rem;z-index:10;opacity:0;animation:fadeIn 1s ease forwards 1.6s}
+    .hero-scroll span{font-size:.5625rem;letter-spacing:.22em;text-transform:uppercase;color:var(--beige);opacity:.3;writing-mode:vertical-rl}
+    .hero-scroll::after{content:'';display:block;width:1px;height:3rem;background:linear-gradient(to bottom,transparent,rgba(255,240,220,.32))}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+    /* INTRO BAND */
+    .intro-band{padding:4.5rem var(--pad-x);border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:5rem}
+    @media(max-width:760px){.intro-band{flex-direction:column;gap:2rem}}
+    .intro-large{font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.75rem);line-height:1.15;max-width:560px;flex-shrink:0;opacity:.88}
+    .intro-small{font-size:.9375rem;font-weight:300;font-style:italic;font-family:var(--font-serif);max-width:32ch;line-height:1.9;opacity:.55;padding-top:.35rem}
+
+    /* THE HEIRLOOM PROMISE — named four-part section */
+    .promise{padding:var(--sec-py) var(--pad-x);border-bottom:1px solid var(--line);background:var(--bg-deep)}
+    .promise-head{max-width:var(--max-w);margin:0 auto 3.5rem}
+    .promise-head h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;max-width:24ch}
+    .promise-head p{font-family:var(--font-serif);font-style:italic;font-size:1.0625rem;opacity:.55;margin-top:1.25rem;max-width:54ch;line-height:1.75}
+    .promise-grid{max-width:650px;margin:0 auto;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+    .promise-item{padding:2.5rem 0;background:transparent;position:relative;display:flex;flex-direction:column;gap:.875rem;border-bottom:1px solid var(--line)}
+    .promise-item:last-child{border-bottom:none}
+    @media(max-width:760px){
+      .promise-item{padding:2rem 1.25rem}
+    }
+    .promise-item::before{content:'';position:absolute;left:0;top:0;width:2.5rem;height:2px;background:var(--accent)}
+    @media(max-width:760px){.promise-item::before{left:1.25rem}}
+    .promise-num{font-family:var(--font-sans);font-size:.625rem;letter-spacing:.22em;text-transform:uppercase;color:var(--patina);margin:0;display:block;padding-top:.25rem}
+    .promise-item h3{font-family:var(--font-display);font-size:clamp(1.625rem,2.4vw,2rem);line-height:1.1;margin:0;color:var(--fg)}
+    .promise-item p{font-family:var(--font-sans);font-size:1rem;line-height:1.75;color:var(--fg);opacity:.78;margin:0}
+    @media(max-width:760px){.promise-item p{font-size:.9375rem}}
+
+    /* FILTER BAR */
+    .filter-bar{padding:1.1rem var(--pad-x);border-bottom:1px solid var(--line);border-top:1px solid var(--line);display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;z-index:250;background:var(--bg);transition:background .35s;flex-wrap:wrap}
+    .f-lbl{font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;color:var(--patina);flex-shrink:0}
+    .pills{display:flex;flex-wrap:wrap;gap:0}
+    .pill{font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;padding:.4rem 1rem;border:1px solid var(--line);border-left:none;background:none;color:var(--fg);cursor:pointer;font-family:var(--font-sans);transition:all .18s;opacity:.5}
+    .pill:first-child{border-left:1px solid var(--line)}
+    .pill.on,.pill:hover{background:var(--fg);color:var(--bg);opacity:1}
+    .f-count{margin-left:auto;font-size:.625rem;letter-spacing:.1em;color:var(--patina)}
+
+    /* INDEX HEAD */
+    .grid-head{padding:3.5rem var(--pad-x) 2rem}
+
+    /* GRID */
+    /* Masonry catalogue — CSS columns packs cards of varied height without gaps */
+    .obj-grid{padding:0 var(--pad-x);column-count:3;column-gap:3px;padding-bottom:0}
+    .card{position:relative;overflow:hidden;cursor:pointer;background:var(--panel);transition:opacity .35s;display:block;width:100%;margin-bottom:3px;break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid}
+
+    /* Editorial size variation — most cards default (4/5), selected cards taller */
+    .card.tall .ph{aspect-ratio:3/4}
+    .card.taller .ph{aspect-ratio:2/3}
+
+    /* Filtered view — clean uniform grid for comparison */
+    .obj-grid.filtered{column-count:3}
+    .obj-grid.filtered .card .ph{aspect-ratio:4/3!important;min-height:unset!important}
+
+    @media(max-width:900px){
+      .obj-grid{column-count:2}
+      .obj-grid.filtered{column-count:2}
+    }
+    @media(max-width:540px){
+      .obj-grid{column-count:1}
+      .obj-grid.filtered{column-count:1}
+    }
+    .ph{width:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;aspect-ratio:4/5;background:#2a3320}
+    .ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.25,.46,.45,.94)}
+    .card:hover .ph-img{transform:scale(1.03)}
+    .ph-svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.25,.46,.45,.94)}
+    .card:hover .ph-svg{transform:scale(1.04)}
+    .card:nth-child(3) .ph{background:#404c38}.card:nth-child(4) .ph{background:#3d4535}.card:nth-child(5) .ph{background:#4e4430}
+    .card:nth-child(6) .ph{background:#3a4830}.card:nth-child(7) .ph{background:#4c3c28}.card:nth-child(8) .ph{background:#384030}
+    .era{position:absolute;bottom:1rem;left:1.25rem;z-index:4;font-size:.5625rem;letter-spacing:.18em;text-transform:uppercase;color:var(--warmed-patina);font-style:italic;font-family:var(--font-serif)}
+    .badge{position:absolute;top:.875rem;right:.875rem;z-index:4;font-size:.5625rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(255,240,220,.25);color:rgba(255,240,220,.7);background:rgba(22,26,16,.55);backdrop-filter:blur(4px)}
+    /* Kept state — object is now with a steward. Card visually deprioritised. */
+    .card.kept{opacity:.7}
+    .card.kept:hover{opacity:.92}
+    .card.kept .badge{border-color:rgba(201,160,122,.55);color:var(--warmed-patina);background:rgba(22,26,16,.7)}
+    .badge.arc{opacity:.45}
+    .card-ft{position:absolute;bottom:0;left:0;right:0;padding:3rem 1.25rem 2rem;background:linear-gradient(to top,rgba(18,22,14,.88) 0%,transparent 100%)}
+    .card-name{font-family:var(--font-display);font-size:1.0625rem;font-weight:400;color:var(--beige);line-height:1.15;margin-bottom:.2rem}
+    .card-mat{font-family:var(--font-serif);font-style:italic;font-size:.75rem;color:var(--beige);opacity:.55}
+    .card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--amber);opacity:0;transition:opacity .25s}
+    .card:hover::after{opacity:1}
+
+    /* TIME / ON OBJECTS */
+    .time-section{border-top:2px solid var(--fg)}
+    .time-epigraph{padding:var(--sec-py) var(--pad-x);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,7rem);align-items:start}
+    @media(max-width:760px){.time-epigraph{grid-template-columns:1fr}}
+    .time-epigraph-left{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,4rem);line-height:1.08}
+    .time-epigraph-right{font-family:var(--font-serif);font-size:1rem;font-weight:300;font-style:italic;line-height:1.9;opacity:.55;padding-top:.5rem}
+    .time-panels{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+    @media(max-width:760px){.time-panels{grid-template-columns:1fr}}
+    .time-panel{padding:3.5rem var(--pad-x);border-right:1px solid var(--line);border-left:3px solid transparent;transition:border-color .3s}
+    .time-panel.reveal.in{border-left-color:var(--amber)}
+    .time-panel:last-child{border-right:none}
+    @media(max-width:760px){.time-panel{border-right:none;border-bottom:1px solid var(--line)}}
+    .time-panel-label{font-size:.625rem;letter-spacing:.22em;text-transform:uppercase;color:var(--patina);margin-bottom:1.5rem;display:block}
+    .time-panel-title{font-size:1.375rem;line-height:1.2;margin-bottom:1.25rem}
+    .time-panel-body{font-size:.875rem;font-weight:300;line-height:1.9;opacity:.68}
+    .time-panel-body p+p{margin-top:.75rem}
+    .time-pull{padding:5rem var(--pad-x);border-top:1px solid var(--line);text-align:center}
+    .time-pull blockquote{font-family:var(--font-display);font-size:clamp(1.75rem,3.5vw,3rem);line-height:1.2;color:var(--fg);max-width:28ch;margin:0 auto}
+
+    /* PHILOSOPHY */
+    .philosophy{border-top:1px solid var(--line)}
+    .phil-inner{display:grid;grid-template-columns:5fr 7fr;gap:clamp(3rem,6vw,7rem);align-items:start}
+    @media(max-width:760px){.phil-inner{grid-template-columns:1fr}}
+    .phil-l h2{font-size:clamp(2rem,4vw,3.25rem);line-height:1.1}
+    .phil-r{display:flex;flex-direction:column;gap:1.5rem}
+    .phil-r p{font-size:.9375rem;font-weight:300;line-height:1.95;opacity:.75;padding-left:1.5rem;border-left:1px solid var(--line-strong)}
+    .phil-pull{font-family:var(--font-display);font-size:1.375rem;font-weight:400;line-height:1.3;opacity:.55;padding-left:1.5rem;border-left:2px solid var(--accent)}
+
+    /* COLLECTIONS */
+    .col-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:3rem}
+    @media(max-width:900px){.col-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:540px){.col-grid{grid-template-columns:1fr}}
+    .col-card{cursor:pointer}
+    .col-img{aspect-ratio:3/4;position:relative;overflow:hidden;transition:opacity .25s}
+    .col-card:nth-child(2) .col-img{margin-top:3.5rem}.col-card:nth-child(4) .col-img{margin-top:5.5rem}
+    .col-card:hover .col-img{opacity:.8}
+    .col-card:nth-child(1) .col-img{background:#3a4030}.col-card:nth-child(2) .col-img{background:#4a3f2c}
+    .col-card:nth-child(3) .col-img{background:#384530}.col-card:nth-child(4) .col-img{background:#4c3c28}
+    .col-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+    .col-lbl{padding:1rem 0 0}
+    .col-name{font-family:var(--font-display);font-size:1.0625rem}
+    .col-desc{font-family:var(--font-serif);font-size:.75rem;color:var(--patina);font-style:italic;font-weight:300;margin-top:3px}
+
+    /* STUDIO */
+    .studio-band{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center}
+    @media(max-width:760px){.studio-band{grid-template-columns:1fr}}
+    .studio-band h3{font-size:clamp(1.375rem,2.5vw,2rem);margin-bottom:.75rem}
+    .studio-band p{font-family:var(--font-serif);font-size:.9375rem;font-weight:300;font-style:italic;opacity:.6;line-height:1.8;max-width:54ch}
+    .studio-link{flex-shrink:0;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.75rem;border-bottom:1px solid var(--line-strong);padding-bottom:3px;transition:gap .2s,opacity .2s;opacity:.75;white-space:nowrap}
+    .studio-link:hover{gap:1.25rem;opacity:1}
+
+    /* ACKNOWLEDGEMENT */
+    .acknowledgement{padding:3rem var(--pad-x);border-top:1px solid var(--line);text-align:center}
+    .acknowledgement p{font-family:var(--font-serif);font-size:.8125rem;font-weight:300;font-style:italic;line-height:1.9;opacity:.55;max-width:74ch;margin:0 auto}
+
+    /* FOOTER — with seal */
+    footer{padding:3rem var(--pad-x);border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:center}
+    @media(max-width:760px){footer{grid-template-columns:1fr;gap:1.5rem}}
+    .foot-seal{width:64px;height:64px;color:var(--fg);opacity:.8}
+    .foot-brand{display:flex;flex-direction:column;gap:3px}
+    .foot-name{font-family:var(--font-display);font-size:1.1rem;opacity:.75}
+    .foot-by{font-size:.5625rem;letter-spacing:.2em;text-transform:uppercase;color:var(--patina)}
+    .foot-meta{font-family:var(--font-serif);font-style:italic;font-size:.75rem;color:var(--patina);margin-top:.25rem}
+    .foot-nav{display:flex;gap:2rem;flex-wrap:wrap;justify-self:end}
+    @media(max-width:760px){.foot-nav{justify-self:start}}
+    .foot-nav a{font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--patina);transition:color .2s}
+    .foot-nav a:hover{color:var(--fg)}
+
+    /* MARQUEE */
+    .marquee-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-deep);overflow:hidden;padding:.75rem 0;user-select:none}
+    .marquee-track{display:flex;width:max-content;animation:marquee-scroll 38s linear infinite}
+    .marquee-band:hover .marquee-track{animation-play-state:paused}
+    .marquee-item{display:inline-flex;align-items:center;gap:2rem;padding:0 2rem;font-size:.5625rem;letter-spacing:.22em;text-transform:uppercase;color:var(--patina);white-space:nowrap}
+    .marquee-dot{display:inline-block;width:3px;height:3px;background:var(--amber);opacity:.75;flex-shrink:0}
+    @keyframes marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* DETAIL PAGES */
+    .detail{display:none}.detail.on{display:block}
+    /* When body has .viewing-detail, hide the homepage entirely */
+    body.viewing-detail #homepage{display:none !important}
+    body.viewing-detail #detail-host{display:block}
+    .d-hero{min-height:88vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;position:relative;background:#1c2316}
+    .d-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+    .d-hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(18,22,14,.92) 0%,rgba(18,22,14,.35) 40%,rgba(18,22,14,.2) 100%)}
+    .d-hero-c{position:relative;z-index:5;padding:4rem var(--pad-x);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+    .d-hero-seal{position:absolute;top:5rem;right:var(--pad-x);width:88px;height:88px;color:var(--beige);opacity:.9;z-index:5}
+    @media(max-width:760px){.d-hero-seal{width:64px;height:64px;top:5rem}}
+    .d-eyebrow{font-size:.625rem;letter-spacing:.22em;text-transform:uppercase;color:var(--warmed-patina);display:block;margin-bottom:1rem;font-family:var(--font-sans)}
+    .d-title{font-size:clamp(2.25rem,5vw,4.5rem);color:var(--beige);max-width:18ch;line-height:1}
+    .d-status-lbl{font-size:.625rem;letter-spacing:.18em;text-transform:uppercase;color:var(--warmed-patina);margin-bottom:4px;font-family:var(--font-sans)}
+    .d-status-val{font-size:.9375rem;font-weight:300;color:var(--beige);opacity:.9;font-family:var(--font-serif)}
+
+    /* Provenance ledger */
+    .d-prov{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    @media(max-width:760px){.d-prov{grid-template-columns:repeat(2,1fr)}}
+    .d-prov-item{padding:2rem var(--pad-x);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+    .d-prov-item:last-child{border-right:none}
+    .d-prov-lbl{font-size:.5625rem;letter-spacing:.22em;text-transform:uppercase;color:var(--patina)}
+    .d-prov-val{font-family:var(--font-display);font-size:1.25rem;line-height:1.1;opacity:.85}
+    .d-prov-note{font-family:var(--font-serif);font-size:.8rem;font-style:italic;font-weight:300;opacity:.58;line-height:1.6}
+
+    .d-body{display:grid;grid-template-columns:1fr 360px;gap:0;max-width:var(--max-w);padding:var(--sec-py) var(--pad-x);margin:0 auto}
+    @media(max-width:900px){.d-body{grid-template-columns:1fr}}
+    .d-desc{padding-right:5rem;border-right:1px solid var(--line)}
+    @media(max-width:900px){.d-desc{padding-right:0;border-right:none;border-bottom:1px solid var(--line);padding-bottom:3rem;margin-bottom:3rem}}
+    .d-desc p{font-family:var(--font-sans);font-size:1rem;font-weight:300;line-height:1.95;opacity:.82;margin-bottom:1.5rem}
+    .d-desc p:first-child{font-family:var(--font-serif);font-size:1.125rem;font-style:italic;opacity:.92;margin-bottom:2rem}
+    .d-specs{padding-left:3rem}
+    @media(max-width:900px){.d-specs{padding-left:0}}
+    .d-spec{display:flex;justify-content:space-between;align-items:baseline;padding:.875rem 0;border-bottom:1px solid var(--line);gap:1rem}
+    .d-spec:last-child{border:none}
+    .d-slbl{font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--patina);flex-shrink:0}
+    .d-sval{font-family:var(--font-serif);font-size:.875rem;text-align:right;max-width:24ch;line-height:1.5;opacity:.85}
+
+    /* The Promise on detail pages — reinforcement */
+    .d-promise{border-top:2px solid var(--fg);padding:var(--sec-py) var(--pad-x);background:var(--bg-deep)}
+    .d-promise-head{max-width:var(--max-w);margin:0 auto 2.5rem}
+    .d-promise-head h3{font-family:var(--font-display);font-size:1.875rem;line-height:1.1;margin-bottom:.75rem}
+    .d-promise-head p{font-family:var(--font-serif);font-style:italic;font-size:.9375rem;opacity:.6;max-width:54ch}
+    .d-promise-grid{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+    @media(max-width:760px){.d-promise-grid{grid-template-columns:1fr 1fr}}
+    .d-pi{padding:1.75rem 1.5rem;background:var(--bg);border-top:2px solid var(--accent)}
+    .d-pi-num{font-size:.5625rem;letter-spacing:.22em;text-transform:uppercase;color:var(--patina);margin-bottom:.6rem;display:block}
+    .d-pi-name{font-family:var(--font-display);font-size:1.0625rem;line-height:1.15;margin-bottom:.5rem}
+    .d-pi-txt{font-family:var(--font-sans);font-size:.8125rem;line-height:1.6;opacity:.7}
+
+    .d-buy{padding:3.5rem var(--pad-x);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;max-width:var(--max-w);margin:0 auto}
+    /* Kept variant — quiet steward statement, no commerce affordance */
+    .d-buy-kept{display:block;text-align:center;padding:4.5rem var(--pad-x)}
+    .d-kept-statement{max-width:54ch;margin:0 auto}
+    .d-kept-headline{font-family:var(--font-display);font-size:clamp(1.5rem,2.6vw,2rem);color:var(--fg);line-height:1.15;margin-bottom:1.5rem}
+    .d-kept-note{font-family:var(--font-serif);font-style:italic;font-size:.9375rem;line-height:1.8;color:var(--patina);max-width:54ch;margin:0 auto}
+    .d-price{font-family:var(--font-display);font-size:2.25rem}
+    .d-pnote{font-family:var(--font-serif);font-size:.8125rem;color:var(--patina);font-style:italic;margin-top:4px}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+    .reveal.in{opacity:1;transform:none}
+    .reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  </style>
+  <style>
+    .archive-notice { padding: 1.25rem var(--pad-x); background: #3d4535; color: #fff0dc; font: 1rem/1.55 "IBM Plex Sans", sans-serif; }
+    .archive-notice p { max-width: 75rem; margin: 0 auto; }
+    .archive-notice a, .archive-promise-note a { text-decoration: underline; text-underline-offset: .2em; }
+    .archive-notice a:focus-visible, .archive-promise-note a:focus-visible { outline: 3px solid #a8c285; outline-offset: 4px; }
+    .archive-promise-note { margin: 0 0 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); font: 1rem/1.55 "IBM Plex Sans", sans-serif; }
+    #promise { scroll-margin-top: 5rem; }
+  </style>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+  <aside class="archive-notice" aria-label="Historical archive notice">
+    <p><strong>Historical Heirloom archive.</strong> This page preserves the original catalogue and undertakings, including its former Mont Albert address. For current shopping and studio details, <a href="https://shop.gardenerandson.com/">visit the Gardener &amp; Son store</a> at 140 Auburn Road, Hawthorn.</p>
+  </aside>
+  <a href="#content" class="sr-only">Skip to content</a>
+  <button id="back-btn" onclick="goHome()">← All objects</button>
+
+  <!-- ───────────────────────────────────────────────────────── -->
+  <!-- THE MARK — reusable seal SVG defined once, used via <use> -->
+  <!-- ───────────────────────────────────────────────────────── -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="heirloom-seal" viewBox="0 0 200 200">
+        <!-- Two concentric rings -->
+        <circle class="seal-ring" cx="100" cy="100" r="92" stroke-width="1.2"/>
+        <circle class="seal-ring" cx="100" cy="100" r="82" stroke-width="0.4"/>
+
+        <!-- Rim text paths -->
+        <path id="seal-top-arc" d="M 22 88 A 78 78 0 0 1 178 88" fill="none"/>
+        <path id="seal-bot-arc" d="M 22 112 A 78 78 0 0 0 178 112" fill="none"/>
+
+        <text class="seal-rim-text" font-size="6.2">
+          <textPath href="#seal-top-arc" startOffset="50%" text-anchor="middle">A · GARDENER · &amp; · SON · IMPRINT</textPath>
+        </text>
+        <text class="seal-rim-text" font-size="6.2">
+          <textPath href="#seal-bot-arc" startOffset="50%" text-anchor="middle">EST · MELBOURNE · MMXXVI</textPath>
+        </text>
+
+        <!-- Dot separators at 3 and 9 o'clock -->
+        <circle cx="14" cy="100" r="0.9" fill="currentColor"/>
+        <circle cx="186" cy="100" r="0.9" fill="currentColor"/>
+
+        <!-- Seed head ornament (Daucus / Queen Anne's lace, stylised) -->
+        <g class="seal-orn" transform="translate(100, 62)" stroke-width="0.75">
+          <!-- center hub -->
+          <circle cx="0" cy="0" r="0.9" fill="currentColor" stroke="none"/>
+          <!-- radiating florets -->
+          <line x1="0" y1="0" x2="0" y2="-11"/>
+          <line x1="0" y1="0" x2="3.6" y2="-10.5"/>
+          <line x1="0" y1="0" x2="7" y2="-9"/>
+          <line x1="0" y1="0" x2="9.5" y2="-6"/>
+          <line x1="0" y1="0" x2="10.5" y2="-2"/>
+          <line x1="0" y1="0" x2="10" y2="3.5"/>
+          <line x1="0" y1="0" x2="7.5" y2="7.5"/>
+          <line x1="0" y1="0" x2="-3.6" y2="-10.5"/>
+          <line x1="0" y1="0" x2="-7" y2="-9"/>
+          <line x1="0" y1="0" x2="-9.5" y2="-6"/>
+          <line x1="0" y1="0" x2="-10.5" y2="-2"/>
+          <line x1="0" y1="0" x2="-10" y2="3.5"/>
+          <line x1="0" y1="0" x2="-7.5" y2="7.5"/>
+          <!-- seed dots -->
+          <circle cx="0" cy="-11" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="3.6" cy="-10.5" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="7" cy="-9" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="9.5" cy="-6" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="10.5" cy="-2" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="10" cy="3.5" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="7.5" cy="7.5" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="-3.6" cy="-10.5" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="-7" cy="-9" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="-9.5" cy="-6" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="-10.5" cy="-2" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="-10" cy="3.5" r="0.8" fill="currentColor" stroke="none"/>
+          <circle cx="-7.5" cy="7.5" r="0.8" fill="currentColor" stroke="none"/>
+          <!-- stem -->
+          <line x1="0" y1="9" x2="0" y2="14" stroke-width="0.95"/>
+        </g>
+
+        <!-- Wordmark -->
+        <text class="seal-wordmark" x="100" y="106" text-anchor="middle" font-size="22">Heirloom.</text>
+
+        <!-- Tagline -->
+        <text class="seal-tagline" x="100" y="124" text-anchor="middle" font-size="6.4">THINGS WORTH KEEPING.</text>
+
+        <!-- Accent rule -->
+        <line class="seal-rule" x1="86" y1="130" x2="114" y2="130" stroke-width="1"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <nav id="site-nav">
+    <div class="nav-inner">
+      <div class="nav-brand" onclick="goHome()">
+        <span class="nav-brand-name">Heirloom.</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#index">Catalogue</a></li>
+        <li><a href="#promise">The Promise</a></li>
+        <li><a href="#time">On objects</a></li>
+        <li><a href="#studio">Studio</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="index.html" class="nav-home">← Gardener &amp; Son</a>
+        <button id="theme-btn"><span id="theme-label">Understory</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="content">
+  <div id="homepage">
+
+    <!-- ───────────────── HERO — the line leads ───────────────── -->
+    <section class="hero">
+      <div class="hero-content">
+        <div>
+          <span class="hero-wordmark">Heirloom.</span>
+          <span class="accent-rule" style="background:var(--accent)"></span>
+          <span class="hero-imprint">A Gardener &amp; Son imprint — Est. MMXXVI</span>
+          <h1 class="hero-line">Things worth<br>keeping.</h1>
+          <p class="hero-deck">A small catalogue of vintage garden objects, documented and released by Gardener &amp; Son. Cast concrete, cement, stone, iron, timber — each kept once, released with full provenance and a lifetime trade-back.</p>
+          <div class="hero-ctas">
+            <a href="#index" class="btn">Browse the catalogue →</a>
+            <a href="https://shop.gardenerandson.com/" target="_blank" rel="noopener" class="btn">Shop online →</a>
+            <a href="#promise" class="btn" style="opacity:.62;border-color:rgba(255,240,220,.32)">The Heirloom Promise</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true"><span>scroll</span></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Things worth keeping. <span class="marquee-dot"></span></span>
+        <span class="marquee-item">A small catalogue of vintage garden objects <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Cast concrete · cement · stone · iron · timber <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Provenance, plainly stated <span class="marquee-dot"></span></span>
+        <span class="marquee-item">A lifetime trade-back, on every object <span class="marquee-dot"></span></span>
+        <span class="marquee-item">A Gardener &amp; Son imprint <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Mont Albert · Melbourne · Est. MMXXVI <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Things worth keeping. <span class="marquee-dot"></span></span>
+        <span class="marquee-item">A small catalogue of vintage garden objects <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Cast concrete · cement · stone · iron · timber <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Provenance, plainly stated <span class="marquee-dot"></span></span>
+        <span class="marquee-item">A lifetime trade-back, on every object <span class="marquee-dot"></span></span>
+        <span class="marquee-item">A Gardener &amp; Son imprint <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Mont Albert · Melbourne · Est. MMXXVI <span class="marquee-dot"></span></span>
+      </div>
+    </div>
+
+    <!-- INTRO BAND -->
+    <div class="intro-band reveal">
+      <p class="intro-large">Each object has been used. Each is built to be used again. Each is here because it survived.</p>
+      <p class="intro-small">We do not sell decor. We sell custodianship.</p>
+    </div>
+
+    <!-- ───────────────── THE HEIRLOOM PROMISE ───────────────── -->
+    <section class="promise" id="promise">
+      <p class="archive-promise-note">Historical Heirloom archive · <a href="https://shop.gardenerandson.com/">Visit the current Gardener &amp; Son store</a></p>
+      <div class="promise-head reveal">
+        <span class="accent-rule"></span>
+        <span class="label" style="display:block;margin-bottom:.75rem">The Heirloom Promise</span>
+        <h2>Four guarantees, every object, every release.</h2>
+        <p>Every object sold under the Heirloom imprint is released with the same four undertakings. The trade-back, in particular, is non-negotiable. It is the mechanic that proves the thesis.</p>
+      </div>
+      <div class="promise-grid">
+        <div class="promise-item reveal">
+          <span class="promise-num">01 · Provenance</span>
+          <h3>A documented history.</h3>
+          <p>Origin, period, material, and prior life where known. Plainly stated, not romanticised.</p>
+        </div>
+        <div class="promise-item reveal reveal-d1">
+          <span class="promise-num">02 · Condition</span>
+          <h3>An honest statement.</h3>
+          <p>Including imperfection. Patina, paint loss, surface rust, repair — all described as found. Nothing softened.</p>
+        </div>
+        <div class="promise-item reveal reveal-d2">
+          <span class="promise-num">03 · Custodianship</span>
+          <h3>A note on living with it.</h3>
+          <p>How to place it, how to maintain it, what to expect from the material over the next decade of weather.</p>
+        </div>
+        <div class="promise-item reveal reveal-d3">
+          <span class="promise-num">04 · Trade-back</span>
+          <h3>A lifetime offer.</h3>
+          <p>We will buy any object back into the catalogue at fair market value. Always. Transferable to the next steward.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────── FILTER BAR — Concrete leads ───────────────── -->
+    <!-- Catalogue zone — filter bar sticky within this wrapper only -->
+    <div class="catalogue-zone">
+
+    <div class="filter-bar" id="index">
+      <span class="f-lbl">Filter</span>
+      <div class="pills" id="pills"></div>
+      <span class="f-count" id="ct">4 objects</span>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid-head reveal">
+      <span class="accent-rule"></span>
+      <span class="label" style="display:block;margin-bottom:.75rem">The catalogue</span>
+      <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem)">Objects, kept.</h2>
+    </div>
+
+    <!-- Catalogue grid — populated from JSON below -->
+    <div class="obj-grid" id="grid"></div>
+
+    </div><!-- /catalogue-zone -->
+
+    <!-- ───────────────── ON OBJECTS ───────────────── -->
+    <section class="time-section" id="time">
+      <div class="time-epigraph reveal">
+        <h2 class="time-epigraph-left">Patina is provenance.</h2>
+        <p class="time-epigraph-right">Concrete takes on lichen and the soft green of moss. Cement crazes to a fine map of cracks. Iron rises to a warm rust bloom. Each surface holds the record of a life already lived, and none of it has been corrected.</p>
+      </div>
+      <div class="time-panels">
+        <div class="time-panel reveal">
+          <span class="time-panel-label">On material</span>
+          <h3 class="time-panel-title">Concrete leads, because concrete survived.</h3>
+          <div class="time-panel-body">
+            <p>The dominant material of mid-twentieth century garden manufacture — urns, troughs, birdbaths, balustrades, the entire post-war suburban garden — was cast concrete. It is heavy, weathers honestly, and develops a patina that no other material matches.</p>
+            <p>We collect concrete first. Terracotta, stone, iron, timber, glass follow.</p>
+          </div>
+        </div>
+        <div class="time-panel reveal reveal-d1">
+          <span class="time-panel-label">On wear</span>
+          <h3 class="time-panel-title">Imperfection is the evidence.</h3>
+          <div class="time-panel-body">
+            <p>Paint loss, surface rust, edge wear, lichen colonies, crazed glazes — these are not flaws. They are the documentation of the object having been used in a real garden, in real weather, for a real length of time.</p>
+            <p>We do not erase them. We describe them.</p>
+          </div>
+        </div>
+        <div class="time-panel reveal reveal-d2">
+          <span class="time-panel-label">On the trade-back</span>
+          <h3 class="time-panel-title">Custodianship is finite. The object is not.</h3>
+          <div class="time-panel-body">
+            <p>You are not buying an object. You are taking custody of one. When the time comes to release it — when the garden changes, when the steward changes, when the object is ready for its next decade — we will buy it back into the catalogue.</p>
+            <p>Lifetime. Transferable. Plainly stated.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────── PHILOSOPHY ───────────────── -->
+    <section class="philosophy section alt" id="philosophy">
+      <div class="container">
+        <div class="phil-inner reveal">
+          <div class="phil-l">
+            <span class="accent-rule"></span>
+            <span class="label" style="display:block;margin-bottom:1.5rem">On the imprint</span>
+            <h2>Heirloom is a curatorial imprint, not a shop.</h2>
+          </div>
+          <div class="phil-r">
+            <p>An imprint, in the publishing sense: a specialised label within a parent house, with its own voice and its own catalogue. Heirloom relates to Gardener &amp; Son the way a publishing imprint relates to its publisher — distinct register, shared spine.</p>
+            <p class="phil-pull">"Kept, not bought."</p>
+            <p>We acquire vintage garden objects of material truth — cast concrete, cement, stone, iron, copper, timber, glass — and re-release them with full provenance and a standing offer of trade-back. The catalogue is small by design. We say no more than we say yes.</p>
+            <p>The objects in this catalogue have already proven their durability. They were kept once. They are worth keeping again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────── STUDIO ───────────────── -->
+    <section class="studio-band section alt" id="studio">
+      <div class="container" style="display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center;flex-wrap:wrap">
+        <div class="reveal">
+          <span class="accent-rule"></span>
+          <h3>Released from the studio of Gardener &amp; Son.</h3>
+          <p style="margin-top:.75rem">An ecological design practice working across Melbourne and the Otway region. The studio designs gardens built to last; Heirloom is the parallel discipline of finding the objects that belong in them. One unified ecological culture, two registers.</p>
+        </div>
+        <div class="reveal reveal-d1" style="flex-shrink:0;display:flex;flex-direction:column;gap:1rem;align-items:flex-start">
+          <a href="index.html" class="studio-link">Visit the studio →</a>
+          <a href="#index" class="btn btn-sm btn-accent">Browse the catalogue →</a>
+          <a href="https://www.gardenerandson.com/garden-clearance-melbourne/" target="_blank" rel="noopener" class="btn btn-sm">Donate an object →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACKNOWLEDGEMENT -->
+    <div class="acknowledgement">
+      <p>Heirloom is a Gardener &amp; Son imprint. We acknowledge the Traditional Custodians of the land on which we work and live — the Wurundjeri Woi Wurrung people of the Kulin Nation — and pay our respects to their Elders past and present. We recognise that this land was never ceded and that the deep knowledge of Country held by its First Peoples is the longest and most enduring record of how to live well within it.</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <svg class="foot-seal"><use href="#heirloom-seal"/></svg>
+      <div class="foot-brand">
+        <span class="foot-name">Heirloom.</span>
+        <span class="foot-by">A Gardener &amp; Son imprint</span>
+        <span class="foot-meta">2 Churchill Street, Mont Albert · MMXXVI</span>
+      </div>
+      <nav class="foot-nav">
+        <a href="#index">Catalogue</a>
+        <a href="#promise">The Promise</a>
+        <a href="#time">On objects</a>
+        <a href="index.html">Gardener &amp; Son</a>
+        <a href="/brand" target="_blank" rel="noopener">Brand book</a>
+        <a href="https://ecologicalregistry.org" target="_blank" rel="noopener">Registry</a>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- Detail pages — populated from JSON catalogue below -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div id="detail-host"></div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- HEIRLOOM CATALOGUE DATA                                              -->
+  <!--                                                                      -->
+  <!-- This is the source of truth for the catalogue. To add a new object,  -->
+  <!-- add a new entry to the `objects` array below. Each object needs:     -->
+  <!--                                                                      -->
+  <!--   slug          — URL-friendly id, unique. e.g. "stork-i"            -->
+  <!--   name          — Period · Material · Form. e.g. "Mid-Century Cast   -->
+  <!--                   Concrete Garden Stork (II)."                        -->
+  <!--   eyebrow       — Material + period descriptor for the detail hero   -->
+  <!--   era_caption   — Short metadata line under the catalogue card photo -->
+  <!--   image         — Filename in /images/. e.g. "heirloom-stork.jpeg"   -->
+  <!--   image_alt     — Accessibility / SEO alt text                       -->
+  <!--   height        — "standard" | "tall" | "taller" — for masonry       -->
+  <!--   status        — Lifecycle state of the object. One of:                -->
+  <!--                   "Released" — currently available in the catalogue,    -->
+  <!--                                enquireable                               -->
+  <!--                   "Kept"     — now with a steward. Stays visible in the -->
+  <!--                                catalogue at reduced opacity. Detail page-->
+  <!--                                still works but enquire button is        -->
+  <!--                                suppressed; trade-back note shown        -->
+  <!--                                instead. May return one day.             -->
+  <!--                   "Reserved" — held pending transaction (optional)      -->
+  <!--                   "Archive"  — older record, not currently for sale     -->
+  <!--   tags          — Array of category tags. Pick from the six categories:  -->
+  <!--                   "figures"   — figurative castings (birds, animals,    -->
+  <!--                                 classical figures, ornaments)            -->
+  <!--                   "vessels"   — urns, troughs, birdbaths, planters,     -->
+  <!--                                 pots, anything that holds                -->
+  <!--                   "furniture" — benches, chairs, tables, stools         -->
+  <!--                   "tools"     — trowels, forks, shears, hand tools      -->
+  <!--                   "hardware"  — gates, finials, house numbers, hooks,   -->
+  <!--                                 boot scrapers, architectural metalwork  -->
+  <!--                   "pictures"  — framed art, botanical prints, garden    -->
+  <!--                                 photography                              -->
+  <!--                   An object can carry more than one tag if it genuinely  -->
+  <!--                   spans two categories. Use sparingly — most objects    -->
+  <!--                   belong cleanly in one.                                  -->
+  <!--   provenance    — Object with origin / period / material / condition -->
+  <!--                   each with `value` (short) and `note` (longer)      -->
+  <!--   prose         — Array of paragraphs for the detail page body       -->
+  <!--   specs         — Array of {label, value} pairs for the spec table   -->
+  <!--   price         — Either a string ("$480") or null for POA           -->
+  <!--   price_note    — Short italic line under the price                  -->
+  <!--   square_url    — Future: link to Square purchase page. null for now -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <script type="application/json" id="heirloom-catalogue">
+[
+  {
+    "slug": "stork-i",
+    "name": "Mid-Century Cast Concrete Garden Stork (I).",
+    "eyebrow": "Cast concrete · Steel legs · Australian · c. 1950–1970",
+    "era_caption": "Cast concrete & steel — c. 1950–1970",
+    "image": "images/heirloom-stork.jpeg",
+    "image_alt": "Mid-Century Cast Concrete Garden Stork standing in a wild garden in front of a weathered Victorian house",
+    "height": "tall",
+    "status": "Released",
+    "tags": ["figures"],
+    "card_material_line": "Cast concrete body, steel legs · Australian",
+    "provenance": {
+      "origin": { "value": "Australian", "note": "Acquired from a private garden in regional Victoria." },
+      "period": { "value": "c. 1950–1970", "note": "Cast in the post-war Australian decorative concrete tradition." },
+      "material": { "value": "Concrete & steel", "note": "Cast concrete body and base, two slender steel legs." },
+      "condition": { "value": "Weathered", "note": "Structurally sound, original paint, surface rust to legs." }
+    },
+    "prose": [
+      "A life-sized garden stork in cast concrete, hand-painted and weathered by decades outdoors. The body holds its original paint — chalked and crazed to a soft white, the wing picked out in charcoal grey — and stands on two slender steel legs set into a cast concrete base moulded as a shallow plinth.",
+      "The construction is the period speaking plainly: concrete for the body and base, where mass and weather-resistance mattered, and steel for the legs, where concrete could never have held the span. It is why the stork is still standing. Most of its contemporaries are not.",
+      "The wear is the record. Paint loss across the breast and back, surface crazing along the neck, a warm rust bloom rising up both legs where the steel has done its honest work, and the soft green-grey bloom that only arrives on concrete left in real weather. Nothing here has been corrected.",
+      "Figural garden birds of this period — storks, herons, cranes, flamingos — were cast to bring a note of theatre to mid-century suburban gardens. Most were used hard and discarded. This one was kept."
+    ],
+    "specs": [
+      { "label": "Material", "value": "Cast concrete body & base, steel legs" },
+      { "label": "Period", "value": "c. 1950–1970" },
+      { "label": "Origin", "value": "Australian" },
+      { "label": "Condition", "value": "Weathered, structurally sound" },
+      { "label": "Paint", "value": "Original. Crazing and losses consistent with age." },
+      { "label": "Legs", "value": "Stable surface rust. No structural concern." },
+      { "label": "Dimensions", "value": "To be confirmed on site" },
+      { "label": "Placement", "value": "Stands unaided. Outdoor positions." }
+    ],
+    "price": null,
+    "price_note": "Each object priced plainly. Enquire for the current figure and the certificate of provenance.",
+    "square_url": null
+  },
+  {
+    "slug": "stork-ii",
+    "name": "Mid-Century Cast Concrete Garden Stork (II).",
+    "eyebrow": "Cast concrete · Hand-painted · Australian · c. 1960–1970",
+    "era_caption": "Cast concrete — c. 1960–1970",
+    "image": "images/heirloom-stork-2.jpeg",
+    "image_alt": "A second Mid-Century Cast Concrete Garden Stork, white body softened by years of weather, black wing tips intact",
+    "height": "tall",
+    "status": "Released",
+    "tags": ["figures"],
+    "card_material_line": "Cast concrete, hand-painted · Australian",
+    "provenance": {
+      "origin": { "value": "Australian", "note": "Acquired with full provenance documented." },
+      "period": { "value": "c. 1960–1970", "note": "Cast in the post-war Australian decorative concrete tradition." },
+      "material": { "value": "Cast concrete", "note": "Hand-painted, original palette in white and black." },
+      "condition": { "value": "Weathered", "note": "Structurally sound. Chips, crazing, staining and dulling consistent with age." }
+    },
+    "prose": [
+      "Cast and painted for a garden, then left to stand through years of weather, shade and season. The white has softened to the colour of old bone; the black wing tips still hold their shape, and the surface carries all the small marks of age — chips, crazing, stains, and the quiet dulling that only time can make.",
+      "Nothing has been restored away. The wear is the point.",
+      "Garden figures like this were once familiar things: placed beside ponds, tucked into beds, standing watch near paths and verandahs. Most disappeared as gardens changed, broke, or were thrown out. This one remains — still poised, still oddly elegant, still ready to belong somewhere again."
+    ],
+    "specs": [
+      { "label": "Material", "value": "Cast concrete, hand-painted" },
+      { "label": "Period", "value": "c. 1960–1970" },
+      { "label": "Origin", "value": "Australian" },
+      { "label": "Condition", "value": "Weathered throughout, structurally sound" },
+      { "label": "Paint", "value": "Original. Chips, crazing, staining and soft dulling." },
+      { "label": "Dimensions", "value": "To be confirmed on site" },
+      { "label": "Placement", "value": "Stands unaided." }
+    ],
+    "price": null,
+    "price_note": "Each object priced plainly. Enquire for the current figure and the certificate of provenance.",
+    "square_url": null
+  },
+  {
+    "slug": "duck",
+    "name": "Mid-Century Cast Cement Garden Duck.",
+    "eyebrow": "Cast cement · Hand-painted · Australian · c. 1950–1970",
+    "era_caption": "Cast cement — c. 1950–1970",
+    "image": "images/heirloom_duck.jpeg",
+    "image_alt": "Mid-Century Cast Cement Garden Duck at a pond edge in front of an old shearing shed",
+    "height": "standard",
+    "status": "Released",
+    "tags": ["figures"],
+    "card_material_line": "Cast cement, hand-painted · Australian",
+    "provenance": {
+      "origin": { "value": "Australian", "note": "Acquired from a regional garden, NSW." },
+      "period": { "value": "c. 1950–1970", "note": "Made in number for mid-century Australian gardens." },
+      "material": { "value": "Cast cement", "note": "Fine cement mix. Crisply moulded feathering and base." },
+      "condition": { "value": "Weathered", "note": "Structurally sound. Original hand-painting, ochre bill intact." }
+    },
+    "prose": [
+      "A garden duck in cast cement, modelled standing with the neck raised and the bill lifted slightly skyward. The casting is a good one — the wing and breast feathering is crisply defined, the form generous and well-proportioned — and it sits on an integral base moulded to suggest a low mound of reeds.",
+      "It holds its original hand-painting: a soft chalked white across the body, the bill picked out in warm ochre. Decades outdoors have crazed the paint to a fine map of cracks and worn it back in places to the pale cement beneath. The wear is even, unforced, and entirely the record of a life spent in a real garden.",
+      "Cast cement waterfowl were a fixture of mid-century Australian gardens — set at pond edges, in rockeries, beside birdbaths. They were made in number and most were used until they broke or were cleared away. This one was kept, and it is sound."
+    ],
+    "specs": [
+      { "label": "Material", "value": "Cast cement, hand-painted" },
+      { "label": "Period", "value": "c. 1950–1970" },
+      { "label": "Origin", "value": "Australian" },
+      { "label": "Condition", "value": "Weathered, structurally sound" },
+      { "label": "Paint", "value": "Original. Crazing and partial losses to white." },
+      { "label": "Cement", "value": "Firm. No significant chips or cracks." },
+      { "label": "Dimensions", "value": "To be confirmed on site" },
+      { "label": "Placement", "value": "Stands unaided on its integral base." }
+    ],
+    "price": null,
+    "price_note": "Each object priced plainly. Enquire for the current figure and the certificate of provenance.",
+    "square_url": null
+  },
+  {
+    "slug": "rooster",
+    "name": "Mid-Century Cast Concrete Garden Rooster.",
+    "eyebrow": "Cast concrete · Hand-painted · Australian · c. 1950–1970",
+    "era_caption": "Cast concrete — c. 1950–1970 · Kept under cover",
+    "image": "images/heirloom-rooster.jpg",
+    "image_alt": "Mid-Century Cast Concrete Garden Rooster on a hay bale in an old timber shed, with two real chickens nearby",
+    "height": "tall",
+    "status": "Released",
+    "tags": ["figures"],
+    "card_material_line": "Cast concrete, hand-painted · Australian",
+    "provenance": {
+      "origin": { "value": "Australian", "note": "Acquired with provenance documented; kept indoors for most of its life." },
+      "period": { "value": "c. 1950–1970", "note": "Cast in the post-war Australian decorative concrete tradition." },
+      "material": { "value": "Cast concrete", "note": "Hand-painted, original palette intact." },
+      "condition": { "value": "Excellent", "note": "Unusually complete. Original paint substantially intact; concrete sound." }
+    },
+    "prose": [
+      "A life-sized garden rooster in cast concrete, hand-painted in the original palette and remarkably intact for its age. White body, scarlet comb and wattle, ochre beak and feet, picked out on a turquoise integral base. The casting is detailed — the modelled feathering on the breast and tail, the upright stance with the head raised — and the form has the confident presence of a piece that was made to stand alone in a yard or beside a coop.",
+      "It is in unusually complete condition. The hand-painting remains largely as it was applied, with only faint crazing and minimal loss across the body. The colours have held. Where most concrete objects of this period read primarily through their weathering, this rooster reads through its preservation: it has spent most of its life under cover, which is the only honest explanation for the survival of paint this intact on a casting this old.",
+      "We tend to release weathered objects. We are releasing this one because the preservation itself is a record of care — someone over six or seven decades chose to bring it in. That custodianship is what's continued forward when the next garden takes it on.",
+      "Figural concrete birds were a fixture of mid-century Australian rural and suburban properties — placed near the chook house, beside garden gates, on rockeries. Most stood out in all weather and show it. This one didn't, and doesn't."
+    ],
+    "specs": [
+      { "label": "Material", "value": "Cast concrete, hand-painted" },
+      { "label": "Period", "value": "c. 1950–1970" },
+      { "label": "Origin", "value": "Australian" },
+      { "label": "Condition", "value": "Excellent. Unusually complete." },
+      { "label": "Paint", "value": "Original. Faint crazing only; minimal loss." },
+      { "label": "Concrete", "value": "Sound. No chips or cracks." },
+      { "label": "Dimensions", "value": "To be confirmed on site" },
+      { "label": "Placement", "value": "Stands unaided on its integral base." }
+    ],
+    "price": null,
+    "price_note": "Each object priced plainly. Enquire for the current figure and the certificate of provenance.",
+    "square_url": null
+  },
+  {
+    "slug": "heron",
+    "name": "Mid-Century Cast Concrete Garden Heron.",
+    "eyebrow": "Cast concrete · Steel legs · Australian · c. 1950–1970",
+    "era_caption": "Cast concrete & steel — c. 1950–1970",
+    "image": "images/heirloom-heron.jpeg",
+    "image_alt": "Mid-Century Cast Concrete Garden Heron with weathered white paint and lichen bloom, standing in front of a grand decaying Victorian house",
+    "height": "tall",
+    "status": "Kept",
+    "tags": ["figures"],
+    "card_material_line": "Cast concrete body, steel legs · Australian",
+    "provenance": {
+      "origin": { "value": "Australian", "note": "Acquired with provenance documented." },
+      "period": { "value": "c. 1950–1970", "note": "Cast in the post-war Australian decorative concrete tradition." },
+      "material": { "value": "Concrete & steel", "note": "Cast concrete body and base, two slender steel legs." },
+      "condition": { "value": "Weathered", "note": "Structurally sound, original paint, lichen bloom, surface rust to legs." }
+    },
+    "prose": [
+      "A life-sized garden heron in cast concrete, modelled standing with the long neck curved into its characteristic S and the beak held forward. The casting is detailed — the modelled wing feathering, the carriage of the head, the slim profile of a real bird at a pond's edge — and the body sits on two slender steel legs set into an integral cast concrete base.",
+      "The construction is the period speaking plainly: concrete for the body and base, where mass and weather-resistance mattered, and steel for the legs, where concrete could never have held the span. It is why this heron is still standing. Most of its contemporaries are not.",
+      "The wear is the record. The original white paint has weathered and lifted across the body, and a soft green bloom of lichen has established itself in the sheltered places — the underside of the wing, the curve of the throat, along the base. A trace of warm rose underpaint shows at the joints of the legs, where the steel has done its honest work of bleeding rust gently up through the surface over decades. Nothing here has been corrected.",
+      "Figural concrete birds — storks, herons, cranes, flamingos — were a fixture of mid-century Australian gardens, brought in to add a note of theatre to ponds, beds, and rockeries. Most were used hard and discarded. This one was kept."
+    ],
+    "specs": [
+      { "label": "Material", "value": "Cast concrete body & base, steel legs" },
+      { "label": "Period", "value": "c. 1950–1970" },
+      { "label": "Origin", "value": "Australian" },
+      { "label": "Condition", "value": "Weathered, structurally sound" },
+      { "label": "Paint", "value": "Original. Lifting, with lichen bloom in sheltered places." },
+      { "label": "Legs", "value": "Stable surface rust. Rose underpaint visible at joints." },
+      { "label": "Dimensions", "value": "To be confirmed on site" },
+      { "label": "Placement", "value": "Stands unaided. Outdoor positions." }
+    ],
+    "price": null,
+    "price_note": "Each object priced plainly. Enquire for the current figure and the certificate of provenance.",
+    "square_url": null
+  }
+]
+  </script>
+
+  <script>
+    // ─── Read catalogue data from the embedded JSON block ────────────────
+    const CATALOGUE = JSON.parse(document.getElementById('heirloom-catalogue').textContent);
+
+    // ─── Small helper for safe HTML escaping ─────────────────────────────
+    function esc(s) {
+      if (s == null) return '';
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ─── Render the catalogue grid ───────────────────────────────────────
+    function renderCatalogue(filterTag) {
+      const grid = document.getElementById('grid');
+      const isAll = !filterTag || filterTag === 'all';
+      const objects = CATALOGUE.filter(o => isAll || (o.tags || []).includes(filterTag));
+
+      grid.innerHTML = objects.map(o => {
+        const heightClass = o.height && o.height !== 'standard' ? ' ' + o.height : '';
+        const keptClass = o.status === 'Kept' ? ' kept' : '';
+        const tagAttr = (o.tags || []).join(' ');
+        return `
+          <div class="card${heightClass}${keptClass}" data-tags="${esc(tagAttr)}" data-slug="${esc(o.slug)}">
+            <div class="ph">
+              <img class="ph-img" src="${esc(o.image)}" alt="${esc(o.image_alt)}" loading="lazy" />
+            </div>
+            <div class="badge">${esc(o.status)}</div>
+            <div class="era">${esc(o.era_caption)}</div>
+            <div class="card-ft">
+              <p class="card-name">${esc(o.name)}</p>
+              <p class="card-mat">${esc(o.card_material_line)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Update count
+      const ct = document.getElementById('ct');
+      if (ct) ct.textContent = objects.length + ' object' + (objects.length !== 1 ? 's' : '');
+      grid.classList.toggle('filtered', !isAll);
+    }
+
+    // ─── Render a single detail page ─────────────────────────────────────
+    function renderDetail(obj) {
+      const isKept = obj.status === 'Kept';
+
+      // Kept objects: no price, no button — replaced by steward statement.
+      // Released objects: show price (or POA) and enquire/purchase button.
+      let buyBlock;
+      if (isKept) {
+        buyBlock = `
+          <div class="d-buy d-buy-kept">
+            <div class="d-kept-statement">
+              <p class="d-kept-headline">This object is now with a steward.</p>
+              <p class="d-kept-note">Under the Heirloom Promise, every object carries a lifetime, transferable trade-back. This piece may one day return to the catalogue. If you would like to be notified when objects of this kind become available again, write to us at the studio.</p>
+            </div>
+          </div>`;
+      } else {
+        const priceBlock = obj.price
+          ? `<p class="d-price">${esc(obj.price)}</p>`
+          : `<p class="d-price">Price on application</p>`;
+        const enqBtn = obj.square_url
+          ? `<a href="${esc(obj.square_url)}" target="_blank" rel="noopener" class="btn-enq" style="text-decoration:none;display:inline-block">Purchase via Square →</a>`
+          : `<button class="btn-enq">Enquire about this object</button>`;
+        buyBlock = `
+          <div class="d-buy">
+            <div>
+              ${priceBlock}
+              <p class="d-pnote">${esc(obj.price_note || '')}</p>
+            </div>
+            ${enqBtn}
+          </div>`;
+      }
+
+      const provRows = ['origin', 'period', 'material', 'condition'].map(k => {
+        const p = obj.provenance[k] || {};
+        const label = k.charAt(0).toUpperCase() + k.slice(1);
+        return `
+          <div class="d-prov-item">
+            <span class="d-prov-lbl">${esc(label)}</span>
+            <p class="d-prov-val">${esc(p.value || '')}</p>
+            <p class="d-prov-note">${esc(p.note || '')}</p>
+          </div>`;
+      }).join('');
+
+      const proseBlock = (obj.prose || []).map(p => `<p>${esc(p)}</p>`).join('\n        ');
+
+      const specsBlock = (obj.specs || []).map(s =>
+        `<div class="d-spec"><span class="d-slbl">${esc(s.label)}</span><span class="d-sval">${esc(s.value)}</span></div>`
+      ).join('\n        ');
+
+      return `
+        <div id="det-${esc(obj.slug)}" class="detail on">
+          <div class="d-hero">
+            <img class="d-hero-img" src="${esc(obj.image)}" alt="${esc(obj.image_alt)}" />
+            <div class="d-hero-shade"></div>
+            <svg class="d-hero-seal"><use href="#heirloom-seal"/></svg>
+            <div class="d-hero-c">
+              <div>
+                <span class="d-eyebrow">${esc(obj.eyebrow)}</span>
+                <h1 class="d-title">${esc(obj.name)}</h1>
+              </div>
+              <div style="text-align:right">
+                <div class="d-status-lbl">Status</div>
+                <div class="d-status-val">${esc(obj.status)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-prov">${provRows}</div>
+
+          <div class="d-body">
+            <div class="d-desc">
+              ${proseBlock}
+            </div>
+            <div class="d-specs">
+              ${specsBlock}
+            </div>
+          </div>
+
+          <div class="d-promise">
+            <div class="d-promise-head">
+              <span class="accent-rule"></span>
+              <span class="label" style="display:block;margin-bottom:.75rem">Released with the Heirloom Promise</span>
+              <h3>Four guarantees, every release.</h3>
+              <p>This object is released with documented provenance, an honest condition statement, a custodianship note, and a lifetime trade-back. The trade-back is transferable.</p>
+            </div>
+            <div class="d-promise-grid">
+              <div class="d-pi"><span class="d-pi-num">01</span><p class="d-pi-name">Provenance.</p><p class="d-pi-txt">Origin, period, material, prior life where known.</p></div>
+              <div class="d-pi"><span class="d-pi-num">02</span><p class="d-pi-name">Condition.</p><p class="d-pi-txt">Honest statement, including imperfection.</p></div>
+              <div class="d-pi"><span class="d-pi-num">03</span><p class="d-pi-name">Custodianship.</p><p class="d-pi-txt">A note on how to live with the object.</p></div>
+              <div class="d-pi"><span class="d-pi-num">04</span><p class="d-pi-name">Trade-back.</p><p class="d-pi-txt">Lifetime offer to repurchase into the catalogue.</p></div>
+            </div>
+          </div>
+
+          ${buyBlock}
+
+          <footer>
+            <svg class="foot-seal"><use href="#heirloom-seal"/></svg>
+            <div class="foot-brand">
+              <span class="foot-name">Heirloom.</span>
+              <span class="foot-by">A Gardener &amp; Son imprint</span>
+            </div>
+            <nav class="foot-nav"><a href="#" onclick="goHome();return false">← All objects</a></nav>
+          </footer>
+        </div>
+      `;
+    }
+
+    // ─── Theme — Canopy (Paper) is default; Understory (Deep) is the toggle
+    const body = document.body;
+    const themeBtn = document.getElementById('theme-btn');
+    const themeLabel = document.getElementById('theme-label');
+    const saved = localStorage.getItem('heirloom-theme') || 'canopy';
+    if (saved === 'understory') { body.classList.add('understory'); themeLabel.textContent = 'Canopy'; }
+    else { themeLabel.textContent = 'Understory'; }
+    themeBtn.addEventListener('click', () => {
+      body.classList.toggle('understory');
+      const isUnder = body.classList.contains('understory');
+      themeLabel.textContent = isUnder ? 'Canopy' : 'Understory';
+      localStorage.setItem('heirloom-theme', isUnder ? 'understory' : 'canopy');
+    });
+
+    // ─── Nav — hides while the catalogue filter bar is sticking
+    const nav = document.getElementById('site-nav');
+    const filterBar = document.querySelector('.filter-bar');
+    const NAV_THRESHOLD = 80;
+    function updateNav() {
+      const scrolledPastHero = window.scrollY > NAV_THRESHOLD;
+      let inCatalogueZone = false;
+      if (filterBar) {
+        const rect = filterBar.getBoundingClientRect();
+        inCatalogueZone = rect.top <= 0 && rect.bottom > 0;
+      }
+      nav.classList.toggle('scrolled', scrolledPastHero && !inCatalogueZone);
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav, { passive: true });
+
+    // ─── Detail pages — now generated from catalogue data
+    function goDetail(slug) {
+      const obj = CATALOGUE.find(o => o.slug === slug);
+      if (!obj) {
+        console.warn('No catalogue entry for slug:', slug);
+        return;
+      }
+      // Scroll up first (instant) so the smooth-scroll CSS doesn't animate
+      // across the entire homepage before swapping to detail view
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      const host = document.getElementById('detail-host');
+      host.innerHTML = renderDetail(obj);
+      document.body.classList.add('viewing-detail');
+      document.getElementById('back-btn').classList.add('on');
+      nav.classList.add('scrolled');
+    }
+
+    function goHome() {
+      document.body.classList.remove('viewing-detail');
+      const host = document.getElementById('detail-host');
+      host.innerHTML = '';
+      document.getElementById('back-btn').classList.remove('on');
+      // Scroll back to the catalogue, not the top of the homepage —
+      // the visitor was browsing objects, return them to where they were
+      const target = document.getElementById('index');
+      if (target) {
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+      updateNav();
+    }
+
+    // ─── Filter — re-renders the catalogue with the chosen tag
+    function doFilter(tag, btn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+      if (btn) btn.classList.add('on');
+      renderCatalogue(tag === 'all' ? null : tag);
+    }
+
+    // ─── Filter pills — generated from the catalogue itself.
+    //     Categories with no matching object are omitted (no dead clicks).
+    //     The canonical six-category taxonomy is defined here; ordering and
+    //     labels live in this one place so they're easy to change later.
+    const FILTER_CATEGORIES = [
+      { tag: 'figures',   label: 'Figures'   },
+      { tag: 'vessels',   label: 'Vessels'   },
+      { tag: 'furniture', label: 'Furniture' },
+      { tag: 'tools',     label: 'Tools'     },
+      { tag: 'hardware',  label: 'Hardware'  },
+      { tag: 'pictures',  label: 'Pictures'  }
+    ];
+
+    function renderFilterPills() {
+      const pillsEl = document.getElementById('pills');
+      if (!pillsEl) return;
+      // Find which categories are populated in the current catalogue
+      const presentTags = new Set();
+      CATALOGUE.forEach(o => (o.tags || []).forEach(t => presentTags.add(t)));
+      // Build pills: All first, then any of the six categories that have objects
+      const pills = ['<button class="pill on" data-filter="all">All</button>'];
+      FILTER_CATEGORIES.forEach(cat => {
+        if (presentTags.has(cat.tag)) {
+          pills.push(`<button class="pill" data-filter="${esc(cat.tag)}">${esc(cat.label)}</button>`);
+        }
+      });
+      pillsEl.innerHTML = pills.join('');
+      // Wire up clicks via delegation
+      pillsEl.querySelectorAll('.pill').forEach(btn => {
+        btn.addEventListener('click', () => doFilter(btn.dataset.filter, btn));
+      });
+    }
+
+    // ─── Reveal animations
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.07 });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    // ─── Smooth scroll for in-page links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // ─── Initial render
+    renderFilterPills();
+    renderCatalogue();
+    updateNav();
+
+    // ─── Click delegation — listen on the grid container, fire goDetail
+    //     when a card (or any descendant of a card) is clicked.
+    document.getElementById('grid').addEventListener('click', function(e) {
+      const card = e.target.closest('.card');
+      if (!card) return;
+      const slug = card.dataset.slug;
+      if (slug) goDetail(slug);
+    });
+  </script>
+</body>
+</html>
